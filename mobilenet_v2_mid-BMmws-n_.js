@@ -1,0 +1,4 @@
+//# allFunctionsCalledOnLoad
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./model.min-xZOABhLU.js","./rolldown-runtime-CdcDxHOQ.js","./group1-shard1of2.min-C4Zt0jj0.js","./group1-shard2of2.min-BI9j8cwW.js"])))=>i.map(i=>d[i]);
+import{i as e}from"./rolldown-runtime-CdcDxHOQ.js";import{t}from"./preload-helper-CUnWkk41.js";var n={name:`MobileNetV2Mid`,numOfWeightBundles:2,options:{type:`graph`},modelJson:function(){return t(()=>import(`./model.min-xZOABhLU.js`).then(t=>e(t.default,1)),__vite__mapDeps([0,1]),import.meta.url)},weightBundles:[function(){return t(()=>import(`./group1-shard1of2.min-C4Zt0jj0.js`).then(t=>e(t.default,1)),__vite__mapDeps([2,1]),import.meta.url)},function(){return t(()=>import(`./group1-shard2of2.min-BI9j8cwW.js`).then(t=>e(t.default,1)),__vite__mapDeps([3,1]),import.meta.url)}]};export{n as MobileNetV2MidModel};
+//# sourceMappingURL=mobilenet_v2_mid-BMmws-n_.js.map

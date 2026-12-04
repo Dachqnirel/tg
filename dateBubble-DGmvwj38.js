@@ -1,0 +1,3 @@
+//# allFunctionsCalledOnLoad
+import"./rootScope-Cup0BjnD.js";import{a as e}from"./langPack-Dq29bMBb.js";import{kt as t}from"./index-BAQODAyb.js";function n(n,r=new Date(n*1e3),i=!1,a){let o=new Date;o.setHours(0,0,0,0);let s;a?s=a:o.getTime()===r.getTime()?s=e(i?`Chat.Date.ScheduledForToday`:`Date.Today`):i&&n===2147483646?s=e(`MessageScheduledUntilOnline`):(s=t(r,{today:o}),i&&(s=e(`Chat.Date.ScheduledFor`,[s])));let c=document.createElement(`div`);c.className=`bubble service is-date`;let l=document.createElement(`div`);l.classList.add(`bubble-content`);let u=document.createElement(`div`);return u.classList.add(`service-msg`),u.append(s),l.append(u),c.append(l),c}export{n as t};
+//# sourceMappingURL=dateBubble-DGmvwj38.js.map
