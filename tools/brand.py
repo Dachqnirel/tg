@@ -26,6 +26,9 @@ def icon(n, rounded=True):
 img = out / "assets/img"
 for p in img.glob("android-chrome-*x*.png"):
     n = int(re.search(r"(\d+)x\1", p.name).group(1)); icon(n).save(p)
+# iOS берёт значок из apple-touch-icon и site_apple.webmanifest (квадратные: углы скругляет сама)
+for p in img.glob("icon_square_*.png"):
+    n = int(re.search(r"_(\d+)\.png", p.name).group(1)); icon(n, rounded=False).save(p)
 for name, n in (("apple-touch-icon.png", 180), ("favicon-16x16.png", 16), ("favicon-32x32.png", 32)):
     if (img / name).exists(): icon(n, rounded=name != "apple-touch-icon.png").save(img / name)
 if (img / "favicon.ico").exists():
@@ -35,8 +38,15 @@ for m in ("site.webmanifest", "site_apple.webmanifest"):
     p = out / m
     if p.exists():
         d = json.loads(p.read_text()); d["name"] = d["short_name"] = NAME
-        d["background_color"] = d.get("background_color") and "#181818"
+        d["background_color"] = "#181818"
+        d["theme_color"] = "#181818"
         p.write_text(json.dumps(d, ensure_ascii=False, indent=2))
 idx = out / "index.html"
-idx.write_text(idx.read_text().replace("<title>Telegram Web</title>", f"<title>{NAME}</title>"))
+html = idx.read_text()
+html = html.replace("<title>Telegram Web</title>", f"<title>{NAME}</title>")
+html = html.replace('<meta name="apple-mobile-web-app-title" content="Telegram Web">',
+                    f'<meta name="apple-mobile-web-app-title" content="{NAME}">'
+                    '<meta name="apple-mobile-web-app-status-bar-style" content="black">')
+html = html.replace('<meta name="theme-color" content="#ffffff">', '<meta name="theme-color" content="#181818">')
+idx.write_text(html)
 print("✓ название и значки:", NAME)
