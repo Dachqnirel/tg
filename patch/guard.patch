@@ -1,0 +1,1791 @@
+diff --git a/package.json b/package.json
+index 2a81079..6c5dfb8 100644
+--- a/package.json
++++ b/package.json
+@@ -137,6 +137,8 @@
+   },
+   "packageManager": "pnpm@11.16.0",
+   "dependencies": {
+-    "@ton/wallet-engine": "https://github.com/i582/wallet-engine/releases/download/v0.0.7/ton-wallet-engine-0.0.7.tgz"
++    "@tensorflow/tfjs": "^4.22.0",
++    "@ton/wallet-engine": "https://github.com/i582/wallet-engine/releases/download/v0.0.7/ton-wallet-engine-0.0.7.tgz",
++    "nsfwjs": "^4.4.0"
+   }
+ }
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index 7d60ae1..42ef08a 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -41,9 +41,15 @@ importers:
+ 
+   .:
+     dependencies:
++      '@tensorflow/tfjs':
++        specifier: ^4.22.0
++        version: 4.22.0(seedrandom@3.0.5)
+       '@ton/wallet-engine':
+         specifier: https://github.com/i582/wallet-engine/releases/download/v0.0.7/ton-wallet-engine-0.0.7.tgz
+         version: https://github.com/i582/wallet-engine/releases/download/v0.0.7/ton-wallet-engine-0.0.7.tgz
++      nsfwjs:
++        specifier: ^4.4.0
++        version: 4.4.0(@tensorflow/tfjs@4.22.0(seedrandom@3.0.5))(buffer@6.0.3)
+     devDependencies:
+       '@axe-core/playwright':
+         specifier: ^4.11.3
+@@ -1705,6 +1711,42 @@ packages:
+     peerDependencies:
+       eslint: ^9.0.0 || ^10.0.0
+ 
++  '@tensorflow/tfjs-backend-cpu@4.22.0':
++    resolution: {integrity: sha512-1u0FmuLGuRAi8D2c3cocHTASGXOmHc/4OvoVDENJayjYkS119fcTcQf4iHrtLthWyDIPy3JiPhRrZQC9EwnhLw==}
++    engines: {yarn: '>= 1.3.2'}
++    peerDependencies:
++      '@tensorflow/tfjs-core': 4.22.0
++
++  '@tensorflow/tfjs-backend-webgl@4.22.0':
++    resolution: {integrity: sha512-H535XtZWnWgNwSzv538czjVlbJebDl5QTMOth4RXr2p/kJ1qSIXE0vZvEtO+5EC9b00SvhplECny2yDewQb/Yg==}
++    engines: {yarn: '>= 1.3.2'}
++    peerDependencies:
++      '@tensorflow/tfjs-core': 4.22.0
++
++  '@tensorflow/tfjs-converter@4.22.0':
++    resolution: {integrity: sha512-PT43MGlnzIo+YfbsjM79Lxk9lOq6uUwZuCc8rrp0hfpLjF6Jv8jS84u2jFb+WpUeuF4K33ZDNx8CjiYrGQ2trQ==}
++    peerDependencies:
++      '@tensorflow/tfjs-core': 4.22.0
++
++  '@tensorflow/tfjs-core@4.22.0':
++    resolution: {integrity: sha512-LEkOyzbknKFoWUwfkr59vSB68DMJ4cjwwHgicXN0DUi3a0Vh1Er3JQqCI1Hl86GGZQvY8ezVrtDIvqR1ZFW55A==}
++    engines: {yarn: '>= 1.3.2'}
++
++  '@tensorflow/tfjs-data@4.22.0':
++    resolution: {integrity: sha512-dYmF3LihQIGvtgJrt382hSRH4S0QuAp2w1hXJI2+kOaEqo5HnUPG0k5KA6va+S1yUhx7UBToUKCBHeLHFQRV4w==}
++    peerDependencies:
++      '@tensorflow/tfjs-core': 4.22.0
++      seedrandom: ^3.0.5
++
++  '@tensorflow/tfjs-layers@4.22.0':
++    resolution: {integrity: sha512-lybPj4ZNj9iIAPUj7a8ZW1hg8KQGfqWLlCZDi9eM/oNKCCAgchiyzx8OrYoWmRrB+AM6VNEeIT+2gZKg5ReihA==}
++    peerDependencies:
++      '@tensorflow/tfjs-core': 4.22.0
++
++  '@tensorflow/tfjs@4.22.0':
++    resolution: {integrity: sha512-0TrIrXs6/b7FLhLVNmfh8Sah6JgjBPH4mZ8JGb7NU6WW+cx00qK5BcAZxw7NCzxj6N8MRAIfHq+oNbPUNG5VAg==}
++    hasBin: true
++
+   '@tiptap/core@3.31.3':
+     resolution: {integrity: sha512-Cz50pvciQrxdSxgTkHOVz0uD0Yl/8Xt0QatGD6ILm47jW8EzyHR9RkUGs/D5IqzXKuVPntfw1ttaT926vXfiRg==}
+     peerDependencies:
+@@ -1857,9 +1899,21 @@ packages:
+   '@types/json-schema@7.0.15':
+     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
+ 
++  '@types/long@4.0.2':
++    resolution: {integrity: sha512-MqTGEo5bj5t157U6fA/BiDynNkn0YknVdh48CMPkTSpFTVmvao5UQmm7uEF6xBEo7qIMAlY/JSleYaE6VOdpaA==}
++
++  '@types/node-fetch@2.6.13':
++    resolution: {integrity: sha512-QGpRVpzSaUs30JBSGPjOg4Uveu384erbHBoT1zeONvyCfwQxIkUshLAOqN/k9EjGviPRmWTTe6aH2qySWKTVSw==}
++
+   '@types/node@26.1.1':
+     resolution: {integrity: sha512-nxAkRSVkN1Y0JC1W8ky/fTfkGsMmcrRsbx+3XoZE+rMOX71kLYTV7fLXpqud1GpbpP5TuffXFqfX7fH2GgZREw==}
+ 
++  '@types/offscreencanvas@2019.3.0':
++    resolution: {integrity: sha512-esIJx9bQg+QYF0ra8GnvfianIY8qWB0GBx54PK5Eps6m+xTj86KLavHv6qDhzKcu5UUOgNfJ2pWaIIV7TRUd9Q==}
++
++  '@types/offscreencanvas@2019.7.3':
++    resolution: {integrity: sha512-ieXiYmgSRXUDeOntE1InxjWyvEelZGP63M+cGuquuRLuIKKT1osnkXjxev9B7d1nXSug5vpunx+gNlbVxMlC9A==}
++
+   '@types/pngjs@6.0.5':
+     resolution: {integrity: sha512-0k5eKfrA83JOZPppLtS2C7OUtyNAl2wKNxfyYl9Q5g9lPkgBl/9hNyAu6HuEH2J4XmIv2znEpkDd0SaZVxW6iQ==}
+ 
+@@ -1872,6 +1926,9 @@ packages:
+   '@types/range-parser@1.2.7':
+     resolution: {integrity: sha512-hKormJbkJqzQGhziax5PItDUTMAM9uE2XXQmM37dyd4hVM+5aVl7oVxMVUiVQn2oCQFN/LKCZdvSM0pFRqbSmQ==}
+ 
++  '@types/seedrandom@2.4.34':
++    resolution: {integrity: sha512-ytDiArvrn/3Xk6/vtylys5tlY6eo7Ane0hvcx++TKo6RxQXuVfW0AF/oeWqAj9dN29SyhtawuXstgmPlwNcv/A==}
++
+   '@types/send@1.2.1':
+     resolution: {integrity: sha512-arsCikDvlU99zl1g69TcAB3mzZPpxgw0UQnaHeC1Nwb015xp8bknZv5rIfri9xTOcMuaVgvabfIRA7PSZVuZIQ==}
+ 
+@@ -2040,6 +2097,9 @@ packages:
+   '@vitest/utils@4.1.12':
+     resolution: {integrity: sha512-Q3awXrwOfEV+qc3WmO5ONyE0yO7Q1gQ9/oyHxGLZ/pl7N3NO/ZztqQwKLuwMkV+CA1JYSIeO3gkHnRDIo4AVaA==}
+ 
++  '@webgpu/types@0.1.38':
++    resolution: {integrity: sha512-7LrhVKz2PRh+DD7+S+PVaFd5HxaWQvoMqBbsV9fNJO1pjUs1P8bM2vQVNfk+3URTqbuTI7gkXi0rfsN0IadoBA==}
++
+   accepts@2.0.0:
+     resolution: {integrity: sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng==}
+     engines: {node: '>= 0.6'}
+@@ -2080,6 +2140,9 @@ packages:
+     resolution: {integrity: sha512-KMReFUr0B4t+D+OBkjR3KYqvocp2XaSzO55UcB6mgQMd3KbcE+mWTyvVV7D/zsdEbNnV6acZUutkiHQXvTr1Rw==}
+     engines: {node: '>= 8'}
+ 
++  argparse@1.0.10:
++    resolution: {integrity: sha512-o5Roy6tNG4SL/FOkCAN6RzjiakZS25RLYFrcMttJqbdd8BWrnA+fGz57iN5Pb06pvBGvl5gQ0B48dJlslXvoTg==}
++
+   asn1@0.2.6:
+     resolution: {integrity: sha512-ix/FxPn0MDjeyJ7i/yoHGFt/EX6LyNbxSEhPPXODPL+KB0VPk86UYfL0lMdy+KCnv+fmvIzySwaK5COwqVbWTQ==}
+ 
+@@ -2091,6 +2154,9 @@ packages:
+     resolution: {integrity: sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA==}
+     engines: {node: '>=12'}
+ 
++  asynckit@0.4.0:
++    resolution: {integrity: sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q==}
++
+   autoprefixer@10.5.4:
+     resolution: {integrity: sha512-MaU0U/za7N3r6brxD4YB/l4NSrFzLPlANv6wEuQVaIPlD3L4W9rFcQPbL/EilY9BHhHvhfcz3gInDLrEtWT4EA==}
+     engines: {node: ^10 || ^12 || >=14}
+@@ -2129,6 +2195,9 @@ packages:
+     resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
+     engines: {node: 18 || 20 || >=22}
+ 
++  base64-js@1.5.1:
++    resolution: {integrity: sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==}
++
+   baseline-browser-mapping@2.11.0:
+     resolution: {integrity: sha512-oCu2wfipvX3AePSgmOuKkIywOu+8n9psz7hXYmk56ghpu3+7KzNIBopaOs4c9BrtdnTtW30unG9GTfHo7EwERQ==}
+     engines: {node: '>=6.0.0'}
+@@ -2172,6 +2241,9 @@ packages:
+     engines: {node: ^6 || ^7 || ^8 || ^9 || ^10 || ^11 || ^12 || >=13.7}
+     hasBin: true
+ 
++  buffer@6.0.3:
++    resolution: {integrity: sha512-FTiCpNxtwiZZHEZbcbTIcZjERVICn9yq/pDFkTl95/AxzD1naBctN7YO68riM/gLSDY7sdrMby8hofADYuuqOA==}
++
+   buildcheck@0.0.7:
+     resolution: {integrity: sha512-lHblz4ahamxpTmnsk+MNTRWsjYKv965MwOrSJyeD588rR3Jcu7swE+0wN5F+PbL5cjgu/9ObkhfzEPuofEMwLA==}
+     engines: {node: '>=10.0.0'}
+@@ -2229,6 +2301,9 @@ packages:
+     resolution: {integrity: sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw==}
+     engines: {node: '>= 20.19.0'}
+ 
++  cliui@7.0.4:
++    resolution: {integrity: sha512-OcRE68cOsVMXp1Yvonl/fzkQOyjLSu/8bhPDfQt0e0/Eb283TKP20Fs2MqoPsr9SwA595rRCA+QMzYc9nBP+JQ==}
++
+   cliui@8.0.1:
+     resolution: {integrity: sha512-BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ==}
+     engines: {node: '>=12'}
+@@ -2244,6 +2319,10 @@ packages:
+   color-name@1.1.4:
+     resolution: {integrity: sha512-dOy+3AuW3a2wNbZHIuMZpTcgjGuLU/uBL/ubcZF9OXbDo8ff4O8yVp5Bf0efS8uEoYo5q4Fx7dY9OgQGXgAsQA==}
+ 
++  combined-stream@1.0.8:
++    resolution: {integrity: sha512-FQN4MRfuJeHf7cBbBMJFXhKSDq+2kAArBlmRBvcvFE5BB1HZKXtSFASDhdlz9zOYwxh8lDdnvmMOe/+5cdoEdg==}
++    engines: {node: '>= 0.8'}
++
+   commander@14.0.3:
+     resolution: {integrity: sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw==}
+     engines: {node: '>=20'}
+@@ -2284,6 +2363,9 @@ packages:
+   core-js-compat@3.49.0:
+     resolution: {integrity: sha512-VQXt1jr9cBz03b331DFDCCP90b3fanciLkgiOoy8SBHy06gNf+vQ1A3WFLqG7I8TipYIKeYK9wxd0tUrvHcOZA==}
+ 
++  core-js@3.29.1:
++    resolution: {integrity: sha512-+jwgnhg6cQxKYIIjGtAHq2nwUOolo9eoFZ4sHfUH09BLXBgxnH4gA0zEd+t+BO2cNB8idaBtZFcFTRjQJRJmAw==}
++
+   cpu-features@0.0.10:
+     resolution: {integrity: sha512-9IkYqtX3YHPCzoVg1Py+o9057a3i0fp7S530UWokCSaFVTc7CwXPRiOjRjBQQ18ZCNafx78YfnG+HALxtVmOGA==}
+     engines: {node: '>=10.0.0'}
+@@ -2351,6 +2433,10 @@ packages:
+     resolution: {integrity: sha512-N+MeXYoqr3pOgn8xfyRPREN7gHakLYjhsHhWGT3fWAiL4IkAt0iDw14QiiEm2bE30c5XX5q0FtAA3CK5f9/BUg==}
+     engines: {node: '>=12'}
+ 
++  delayed-stream@1.0.0:
++    resolution: {integrity: sha512-ZySD7Nf91aLB0RxL4KGrKHBXl7Eds1DAmEdcoVawXnLD7SDhpNgtuII2aAkg7a7QS41jxPSZ17p4VdGnMHk3MQ==}
++    engines: {node: '>=0.4.0'}
++
+   depd@2.0.0:
+     resolution: {integrity: sha512-g7nH6P6dyDioJogAAGprGpCtVImJhpPk/roCzdb3fIh61/s/nPsfR6onyMwkCAR/OlC3yBC0lESvUoQEAssIrw==}
+     engines: {node: '>= 0.8'}
+@@ -2450,6 +2536,10 @@ packages:
+     resolution: {integrity: sha512-HWcBoN6NileqtSydK2FqHbS/LoDd2pqrnQHLyJzBj4kOp/ky2MWMN694xOfkK8/SnUsW2DH7EfyVlydKCsm1Zw==}
+     engines: {node: '>= 0.4'}
+ 
++  es-set-tostringtag@2.1.0:
++    resolution: {integrity: sha512-j6vWzfrGVfyXxge+O0x5sh6cvxAog0a/4Rdd2K36zCMV5eJ+/+tOAngRO8cODMNWbVRdVlmGZQL2YS3yR8bIUA==}
++    engines: {node: '>= 0.4'}
++
+   esbuild@0.28.2:
+     resolution: {integrity: sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==}
+     engines: {node: '>=18'}
+@@ -2592,6 +2682,10 @@ packages:
+       debug:
+         optional: true
+ 
++  form-data@4.0.6:
++    resolution: {integrity: sha512-vKatAh4SlVfgbv+YtmhiRjhEMJsYpsG1Y2rMQtR+SVSbytsSD1YGzDIcrAJmdFec88u/+VoGmxnl+80gL1tRCQ==}
++    engines: {node: '>= 6'}
++
+   forwarded@0.2.0:
+     resolution: {integrity: sha512-buRG0fpBtRHSTCOASe6hD258tEubFoRLb4ZNA6NxMVHNw2gOcwHo9wyablzMzOA5z9xA9L1KNjk/Nt6MT9aYow==}
+     engines: {node: '>= 0.6'}
+@@ -2675,6 +2769,10 @@ packages:
+     resolution: {integrity: sha512-1cDNdwJ2Jaohmb3sg4OmKaMBwuC48sYni5HUw2DvsC8LjGTLK9h+eb1X6RyuOHe4hT0ULCW68iomhjUoKUqlPQ==}
+     engines: {node: '>= 0.4'}
+ 
++  has-tostringtag@1.0.2:
++    resolution: {integrity: sha512-NqADB8VjPFLM2V0VvHUewwwsw0ZWBaIdgo+ieHtK3hasLz4qeCRjYcqfB6AQrBggRKppKF8L52/VqdVsO47Dlw==}
++    engines: {node: '>= 0.4'}
++
+   hashery@1.5.1:
+     resolution: {integrity: sha512-iZyKG96/JwPz1N55vj2Ie2vXbhu440zfUfJvSwEqEbeLluk7NnapfGqa7LH0mOsnDxTF85Mx8/dyR6HfqcbmbQ==}
+     engines: {node: '>=20'}
+@@ -2733,6 +2831,9 @@ packages:
+   idb@8.0.3:
+     resolution: {integrity: sha512-LtwtVyVYO5BqRvcsKuB2iUMnHwPVByPCXFXOpuU96IZPPoPN6xjOGxZQ74pgSVVLQWtUOYgyeL4GE98BY5D3wg==}
+ 
++  ieee754@1.2.1:
++    resolution: {integrity: sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==}
++
+   ignore@5.3.2:
+     resolution: {integrity: sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==}
+     engines: {node: '>= 4'}
+@@ -2968,6 +3069,9 @@ packages:
+   lodash.debounce@4.0.8:
+     resolution: {integrity: sha512-FT1yDzDYEoYWhnSGnpE/4Kj1fLZkDFyqRb7fNt6FdYOSxlUWAtp42Eh6Wb0rGIv/m9Bgo7x4GhQbm5Ys4SG5ow==}
+ 
++  long@4.0.0:
++    resolution: {integrity: sha512-XsP+KhQif4bjX1kbuSiySJFNAehNxgLb6hPRGJ9QsUr8ajHkuXGdrHmFUTUUXhDwVX2R5bY4JNZEwbUiMhV+MA==}
++
+   lower-case@2.0.2:
+     resolution: {integrity: sha512-7fm3l3NAF9WfN6W3JOmf5drwpVqX78JtoGJ3A6W0a6ZnldM41w2fV5D490psKFTpMds8TJse/eHLFFsNHHjHgg==}
+ 
+@@ -3007,10 +3111,18 @@ packages:
+     resolution: {integrity: sha512-Snk314V5ayFLhp3fkUREub6WtjBfPdCPY1Ln8/8munuLuiYhsABgBVWsozAG+MWMbVEvcdcpbi9R7ww22l9Q3g==}
+     engines: {node: '>=18'}
+ 
++  mime-db@1.52.0:
++    resolution: {integrity: sha512-sPU4uV7dYlvtWJxwwxHD0PuihVNiE7TyAbQ5SWxDCB9mUYvOgroQOwYQQOKPJ8CIbE+1ETVlOoK1UC2nU3gYvg==}
++    engines: {node: '>= 0.6'}
++
+   mime-db@1.54.0:
+     resolution: {integrity: sha512-aU5EJuIN2WDemCcAp2vFBfp/m4EAhWJnUNSSw0ixs7/kXbd6Pg64EmwJkNdFhB8aWt1sH2CTXrLxo/iAGV3oPQ==}
+     engines: {node: '>= 0.6'}
+ 
++  mime-types@2.1.35:
++    resolution: {integrity: sha512-ZDY+bPm5zTTF+YpCrAU9nK0UgICYPT0QtT1NZWFv4s++TNkcgVaT0g6+4R2uI4MjQjzysHB1zxuWL50hzaeXiw==}
++    engines: {node: '>= 0.6'}
++
+   mime-types@3.0.2:
+     resolution: {integrity: sha512-Lbgzdk0h4juoQ9fCKXW4by0UJqj+nOOrI9MJ1sSj4nI8aI2eo1qmvQEie4VD1glsS250n15LsWsYtCugiStS5A==}
+     engines: {node: '>=18'}
+@@ -3068,6 +3180,15 @@ packages:
+   node-addon-api@7.1.1:
+     resolution: {integrity: sha512-5m3bsyrjFWE1xf7nz7YXdN4udnVtXK6/Yfgn5qnahL6bCkf2yKt4k3nuTKAtT4r3IG8JNR2ncsIMdZuAzJjHQQ==}
+ 
++  node-fetch@2.6.13:
++    resolution: {integrity: sha512-StxNAxh15zr77QvvkmveSQ8uCQ4+v5FkvNTj0OESmiHu+VRi/gXArXtkWMElOsOUNLtUEvI4yS+rdtOHZTwlQA==}
++    engines: {node: 4.x || >=6.0.0}
++    peerDependencies:
++      encoding: ^0.1.0
++    peerDependenciesMeta:
++      encoding:
++        optional: true
++
+   node-releases@2.0.51:
+     resolution: {integrity: sha512-wRNIrw4DmVLKQlbgOMdkMx27Wrpzes2hh5Jtbi2bjPd+4wJstWIqP5A+lscnqbm0xxmT5Bpg8Lec5ItEBwx6BQ==}
+     engines: {node: '>=18'}
+@@ -3080,6 +3201,13 @@ packages:
+     resolution: {integrity: sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==}
+     engines: {node: '>=0.10.0'}
+ 
++  nsfwjs@4.4.0:
++    resolution: {integrity: sha512-krC1fgeTLXtZwgdpKJ0jm7hqv0gTSRQQRL+FhOaxaJ9Wj92t42BO3csO2odwgTAgZgf2RvkwPtp0R8Aa7dc+MA==}
++    engines: {node: 22.13.0, npm: '>=10 <12'}
++    peerDependencies:
++      '@tensorflow/tfjs': ^4.0.0
++      buffer: ^6.0.3
++
+   nth-check@3.0.1:
+     resolution: {integrity: sha512-GX0gsdbGVCgnRgbeGaubfjpBXyYRWOOCVeYh08bSQvDZqxz5ndXs1OTfAt/h36G1xvI94YIspsI0sVFqAV9+RQ==}
+     engines: {node: '>=20.19.0'}
+@@ -3352,6 +3480,9 @@ packages:
+   regenerate@1.4.2:
+     resolution: {integrity: sha512-zrceR/XhGYU/d/opr2EKO7aRHUeiBI8qjtfHqADTwZd6Szfy16la6kqD0MIUs5z5hx6AaKa+PixpPrR289+I0A==}
+ 
++  regenerator-runtime@0.13.11:
++    resolution: {integrity: sha512-kY1AZVr2Ra+t+piVaJ4gxaFaReZVH40AKNo7UCX6W+dEwBo/2oZJzqfuN1qLq1oL45o56cPaTXELwrTh8Fpggg==}
++
+   regexpu-core@6.4.0:
+     resolution: {integrity: sha512-0ghuzq67LI9bLXpOX/ISfve/Mq33a4aFRzoQYhnnok1JOFpmE/A2TBGkNVenOGEeSBCjIiWcc6MVOG5HEQv0sA==}
+     engines: {node: '>=4'}
+@@ -3434,6 +3565,9 @@ packages:
+     resolution: {integrity: sha512-Q5xiQMtoragW9z8YsVYTAZcew+cRzdVBefPbb9theaIKw6cBo34WonP9qOCTKgyAmn/Ch5gmtAxT/krUgMILpA==}
+     engines: {node: '>= 8'}
+ 
++  seedrandom@3.0.5:
++    resolution: {integrity: sha512-8OwmbklUNzwezjGInmZ+2clQmExQPvomqjL7LFqOYqtmuxRgQYqOD3mHaU+MvZn5FLUeVxVfQjwLZW/n/JFuqg==}
++
+   semver@6.3.1:
+     resolution: {integrity: sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==}
+     hasBin: true
+@@ -3528,6 +3662,9 @@ packages:
+     resolution: {integrity: sha512-i5uvt8C3ikiWeNZSVZNWcfZPItFQOsYTUAOkcUPGd8DqDy1uOUikjt5dG+uRlwyvR108Fb9DOd4GvXfT0N2/uQ==}
+     engines: {node: '>= 12'}
+ 
++  sprintf-js@1.0.3:
++    resolution: {integrity: sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==}
++
+   ssh2@1.17.0:
+     resolution: {integrity: sha512-wPldCk3asibAjQ/kziWQQt1Wh3PgDFpC0XpwclzKcdT1vql6KeYxf5LIt4nlFkUeR8WuphYMKqUA56X4rjbfgQ==}
+     engines: {node: '>=10.16.0'}
+@@ -3553,6 +3690,9 @@ packages:
+     resolution: {integrity: sha512-tsaTIkKW9b4N+AEj+SVA+WhJzV7/zMhcSu78mLKWSk7cXMOSHsBKFWUs0fWwq8QyK3MgJBQRX6Gbi4kYbdvGkQ==}
+     engines: {node: '>=18'}
+ 
++  string_decoder@1.4.0:
++    resolution: {integrity: sha512-r8azg21Y67ckRmeG0hHol5CeDXMs4ZFkFT6eXMO39hX7khvJcopBcYTCeWZ0rQXkMoPh8lVdbjmsOMGL8krxRQ==}
++
+   strip-ansi@6.0.1:
+     resolution: {integrity: sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==}
+     engines: {node: '>=8'}
+@@ -3611,6 +3751,9 @@ packages:
+     resolution: {integrity: sha512-exgYmnmL/sJpR3upZfXG5PoatXQii55xAiXGXzY+sROLZ/Y+SLcp9PgJNI9Vz37HpQ74WvDcLT8eqm+kV3FzrA==}
+     engines: {node: '>=16'}
+ 
++  tr46@0.0.3:
++    resolution: {integrity: sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw==}
++
+   tr46@6.0.0:
+     resolution: {integrity: sha512-bLVMLPtstlZ4iMQHpFHTR7GAGj2jxi8Dg0s2h2MafAE4uSWF98FC/3MomU51iQAMf8/qDUbKWf5GxuvvVcXEhw==}
+     engines: {node: '>=20'}
+@@ -3827,6 +3970,9 @@ packages:
+   webcrypto-core@1.9.2:
+     resolution: {integrity: sha512-gsXecm82UQNlTBURJGuqOWy1Ww08S3kZUcr3aOJS02Pk0xLtkfeUAVC0u0xhgdonFme80edSJUIJyuvL/7250Q==}
+ 
++  webidl-conversions@3.0.1:
++    resolution: {integrity: sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ==}
++
+   webidl-conversions@8.0.1:
+     resolution: {integrity: sha512-BMhLD/Sw+GbJC21C/UgyaZX41nPt8bUTg+jWyDeg7e7YN4xOM05YPSIXceACnXVtqyEw/LMClUQMtMZ+PGGpqQ==}
+     engines: {node: '>=20'}
+@@ -3839,6 +3985,9 @@ packages:
+     resolution: {integrity: sha512-1to4zXBxmXHV3IiSSEInrreIlu02vUOvrhxJJH5vcxYTBDAx51cqZiKdyTxlecdKNSjj8EcxGBxNf6Vg+945gw==}
+     engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
+ 
++  whatwg-url@5.0.0:
++    resolution: {integrity: sha512-saE57nupxk6v3HY35+jzBwYa0rKSy0XR8JSxZPwgLr7ys0IBzhGviA1/TUGJLmSVqs8pb9AnvICXEuOHLprYTw==}
++
+   which@2.0.2:
+     resolution: {integrity: sha512-BLI3Tl1TW3Pvl70l3yq3Y64i+awpwXqsGBYWkkqMtnbXgrMD+yj7rhW0kuEDxzJaYXGjEW5ogapKNMEKNMjibA==}
+     engines: {node: '>= 8'}
+@@ -3897,6 +4046,10 @@ packages:
+   yallist@3.1.1:
+     resolution: {integrity: sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g==}
+ 
++  yargs-parser@20.2.9:
++    resolution: {integrity: sha512-y11nGElTIV+CT3Zv9t7VKl+Q3hTQoT9a1Qzezhhl6Rp21gJ/IVTW7Z3y9EWXhuUBC2Shnf+DX0antecpAwSP8w==}
++    engines: {node: '>=10'}
++
+   yargs-parser@21.1.1:
+     resolution: {integrity: sha512-tVpsJW7DdjecAiFpbIB1e3qxIQsE6NoPc5/eTdrbbIC4h0LVsWhnoa3g+m2HclBIujHzsxZ4VJVA+GUuc2/LBw==}
+     engines: {node: '>=12'}
+@@ -3905,6 +4058,10 @@ packages:
+     resolution: {integrity: sha512-rwu/ClNdSMpkSrUb+d6BRsSkLUq1fmfsY6TOpYzTwvwkg1/NRG85KBy3kq++A8LKQwX6lsu+aWad+2khvuXrqw==}
+     engines: {node: ^20.19.0 || ^22.12.0 || >=23}
+ 
++  yargs@16.2.2:
++    resolution: {integrity: sha512-Nt9ZJjXTv5R8MHbqby/wXQ6Gi0Bb3TcYZkR1bzuL4yB2OxWPkXknz513gEF0GoA6tn00UpbPvERW8rzCuWCA6w==}
++    engines: {node: '>=10'}
++
+   yargs@17.7.3:
+     resolution: {integrity: sha512-GZtjxm/J/4TSxuL3FNYjCmLktBTnIw/rVmKSIyKeYAZpmJB2ig9VauCC5xsa82GNKVKDAqpOn3KVzNt0zmrU0g==}
+     engines: {node: '>=12'}
+@@ -5160,6 +5317,67 @@ snapshots:
+       estraverse: 5.3.0
+       picomatch: 4.0.7
+ 
++  '@tensorflow/tfjs-backend-cpu@4.22.0(@tensorflow/tfjs-core@4.22.0)':
++    dependencies:
++      '@tensorflow/tfjs-core': 4.22.0
++      '@types/seedrandom': 2.4.34
++      seedrandom: 3.0.5
++
++  '@tensorflow/tfjs-backend-webgl@4.22.0(@tensorflow/tfjs-core@4.22.0)':
++    dependencies:
++      '@tensorflow/tfjs-backend-cpu': 4.22.0(@tensorflow/tfjs-core@4.22.0)
++      '@tensorflow/tfjs-core': 4.22.0
++      '@types/offscreencanvas': 2019.3.0
++      '@types/seedrandom': 2.4.34
++      seedrandom: 3.0.5
++
++  '@tensorflow/tfjs-converter@4.22.0(@tensorflow/tfjs-core@4.22.0)':
++    dependencies:
++      '@tensorflow/tfjs-core': 4.22.0
++
++  '@tensorflow/tfjs-core@4.22.0':
++    dependencies:
++      '@types/long': 4.0.2
++      '@types/offscreencanvas': 2019.7.3
++      '@types/seedrandom': 2.4.34
++      '@webgpu/types': 0.1.38
++      long: 4.0.0
++      node-fetch: 2.6.13
++      seedrandom: 3.0.5
++    transitivePeerDependencies:
++      - encoding
++
++  '@tensorflow/tfjs-data@4.22.0(@tensorflow/tfjs-core@4.22.0)(seedrandom@3.0.5)':
++    dependencies:
++      '@tensorflow/tfjs-core': 4.22.0
++      '@types/node-fetch': 2.6.13
++      node-fetch: 2.6.13
++      seedrandom: 3.0.5
++      string_decoder: 1.4.0
++    transitivePeerDependencies:
++      - encoding
++
++  '@tensorflow/tfjs-layers@4.22.0(@tensorflow/tfjs-core@4.22.0)':
++    dependencies:
++      '@tensorflow/tfjs-core': 4.22.0
++
++  '@tensorflow/tfjs@4.22.0(seedrandom@3.0.5)':
++    dependencies:
++      '@tensorflow/tfjs-backend-cpu': 4.22.0(@tensorflow/tfjs-core@4.22.0)
++      '@tensorflow/tfjs-backend-webgl': 4.22.0(@tensorflow/tfjs-core@4.22.0)
++      '@tensorflow/tfjs-converter': 4.22.0(@tensorflow/tfjs-core@4.22.0)
++      '@tensorflow/tfjs-core': 4.22.0
++      '@tensorflow/tfjs-data': 4.22.0(@tensorflow/tfjs-core@4.22.0)(seedrandom@3.0.5)
++      '@tensorflow/tfjs-layers': 4.22.0(@tensorflow/tfjs-core@4.22.0)
++      argparse: 1.0.10
++      chalk: 4.1.2
++      core-js: 3.29.1
++      regenerator-runtime: 0.13.11
++      yargs: 16.2.2
++    transitivePeerDependencies:
++      - encoding
++      - seedrandom
++
+   '@tiptap/core@3.31.3(@tiptap/pm@3.31.3)':
+     dependencies:
+       '@tiptap/pm': 3.31.3
+@@ -5328,10 +5546,21 @@ snapshots:
+ 
+   '@types/json-schema@7.0.15': {}
+ 
++  '@types/long@4.0.2': {}
++
++  '@types/node-fetch@2.6.13':
++    dependencies:
++      '@types/node': 26.1.1
++      form-data: 4.0.6
++
+   '@types/node@26.1.1':
+     dependencies:
+       undici-types: 8.3.0
+ 
++  '@types/offscreencanvas@2019.3.0': {}
++
++  '@types/offscreencanvas@2019.7.3': {}
++
+   '@types/pngjs@6.0.5':
+     dependencies:
+       '@types/node': 26.1.1
+@@ -5342,6 +5571,8 @@ snapshots:
+ 
+   '@types/range-parser@1.2.7': {}
+ 
++  '@types/seedrandom@2.4.34': {}
++
+   '@types/send@1.2.1':
+     dependencies:
+       '@types/node': 26.1.1
+@@ -5462,6 +5693,8 @@ snapshots:
+       convert-source-map: 2.0.0
+       tinyrainbow: 3.1.0
+ 
++  '@webgpu/types@0.1.38': {}
++
+   accepts@2.0.0:
+     dependencies:
+       mime-types: 3.0.2
+@@ -5497,6 +5730,10 @@ snapshots:
+       normalize-path: 3.0.0
+       picomatch: 2.3.2
+ 
++  argparse@1.0.10:
++    dependencies:
++      sprintf-js: 1.0.3
++
+   asn1@0.2.6:
+     dependencies:
+       safer-buffer: 2.1.2
+@@ -5509,6 +5746,8 @@ snapshots:
+ 
+   assertion-error@2.0.1: {}
+ 
++  asynckit@0.4.0: {}
++
+   autoprefixer@10.5.4(postcss@8.5.29):
+     dependencies:
+       browserslist: 4.28.7
+@@ -5546,6 +5785,8 @@ snapshots:
+ 
+   balanced-match@4.0.4: {}
+ 
++  base64-js@1.5.1: {}
++
+   baseline-browser-mapping@2.11.0: {}
+ 
+   bcrypt-pbkdf@1.0.2:
+@@ -5597,6 +5838,11 @@ snapshots:
+       node-releases: 2.0.51
+       update-browserslist-db: 1.2.3(browserslist@4.28.7)
+ 
++  buffer@6.0.3:
++    dependencies:
++      base64-js: 1.5.1
++      ieee754: 1.2.1
++
+   buildcheck@0.0.7:
+     optional: true
+ 
+@@ -5680,6 +5926,12 @@ snapshots:
+     dependencies:
+       readdirp: 5.0.0
+ 
++  cliui@7.0.4:
++    dependencies:
++      string-width: 4.2.3
++      strip-ansi: 6.0.1
++      wrap-ansi: 7.0.0
++
+   cliui@8.0.1:
+     dependencies:
+       string-width: 4.2.3
+@@ -5698,6 +5950,10 @@ snapshots:
+ 
+   color-name@1.1.4: {}
+ 
++  combined-stream@1.0.8:
++    dependencies:
++      delayed-stream: 1.0.0
++
+   commander@14.0.3: {}
+ 
+   compressible@2.0.18:
+@@ -5739,6 +5995,8 @@ snapshots:
+     dependencies:
+       browserslist: 4.28.7
+ 
++  core-js@3.29.1: {}
++
+   cpu-features@0.0.10:
+     dependencies:
+       buildcheck: 0.0.7
+@@ -5802,6 +6060,8 @@ snapshots:
+ 
+   define-lazy-prop@3.0.0: {}
+ 
++  delayed-stream@1.0.0: {}
++
+   depd@2.0.0: {}
+ 
+   destroy@1.2.0: {}
+@@ -5885,6 +6145,13 @@ snapshots:
+     dependencies:
+       es-errors: 1.3.0
+ 
++  es-set-tostringtag@2.1.0:
++    dependencies:
++      es-errors: 1.3.0
++      get-intrinsic: 1.3.0
++      has-tostringtag: 1.0.2
++      hasown: 2.0.4
++
+   esbuild@0.28.2:
+     optionalDependencies:
+       '@esbuild/aix-ppc64': 0.28.2
+@@ -6090,6 +6357,14 @@ snapshots:
+     optionalDependencies:
+       debug: 4.4.3(supports-color@7.2.0)
+ 
++  form-data@4.0.6:
++    dependencies:
++      asynckit: 0.4.0
++      combined-stream: 1.0.8
++      es-set-tostringtag: 2.1.0
++      hasown: 2.0.4
++      mime-types: 2.1.35
++
+   forwarded@0.2.0: {}
+ 
+   fraction.js@5.3.4: {}
+@@ -6172,6 +6447,10 @@ snapshots:
+ 
+   has-symbols@1.1.0: {}
+ 
++  has-tostringtag@1.0.2:
++    dependencies:
++      has-symbols: 1.1.0
++
+   hashery@1.5.1:
+     dependencies:
+       hookified: 1.15.1
+@@ -6236,6 +6515,8 @@ snapshots:
+ 
+   idb@8.0.3: {}
+ 
++  ieee754@1.2.1: {}
++
+   ignore@5.3.2: {}
+ 
+   immutable@5.1.9: {}
+@@ -6417,6 +6698,8 @@ snapshots:
+ 
+   lodash.debounce@4.0.8: {}
+ 
++  long@4.0.0: {}
++
+   lower-case@2.0.2:
+     dependencies:
+       tslib: 2.8.1
+@@ -6452,8 +6735,14 @@ snapshots:
+ 
+   merge-descriptors@2.0.0: {}
+ 
++  mime-db@1.52.0: {}
++
+   mime-db@1.54.0: {}
+ 
++  mime-types@2.1.35:
++    dependencies:
++      mime-db: 1.52.0
++
+   mime-types@3.0.2:
+     dependencies:
+       mime-db: 1.54.0
+@@ -6498,6 +6787,10 @@ snapshots:
+   node-addon-api@7.1.1:
+     optional: true
+ 
++  node-fetch@2.6.13:
++    dependencies:
++      whatwg-url: 5.0.0
++
+   node-releases@2.0.51: {}
+ 
+   node-ssh@13.2.1:
+@@ -6511,6 +6804,11 @@ snapshots:
+ 
+   normalize-path@3.0.0: {}
+ 
++  nsfwjs@4.4.0(@tensorflow/tfjs@4.22.0(seedrandom@3.0.5))(buffer@6.0.3):
++    dependencies:
++      '@tensorflow/tfjs': 4.22.0(seedrandom@3.0.5)
++      buffer: 6.0.3
++
+   nth-check@3.0.1:
+     dependencies:
+       boolbase: 2.0.0
+@@ -6824,6 +7122,8 @@ snapshots:
+ 
+   regenerate@1.4.2: {}
+ 
++  regenerator-runtime@0.13.11: {}
++
+   regexpu-core@6.4.0:
+     dependencies:
+       regenerate: 1.4.2
+@@ -6946,6 +7246,8 @@ snapshots:
+     dependencies:
+       sb-promise-queue: 2.1.1
+ 
++  seedrandom@3.0.5: {}
++
+   semver@6.3.1: {}
+ 
+   semver@7.8.5: {}
+@@ -7057,6 +7359,8 @@ snapshots:
+ 
+   source-map@0.7.6: {}
+ 
++  sprintf-js@1.0.3: {}
++
+   ssh2@1.17.0:
+     dependencies:
+       asn1: 0.2.6
+@@ -7085,6 +7389,10 @@ snapshots:
+       get-east-asian-width: 1.6.0
+       strip-ansi: 7.2.0
+ 
++  string_decoder@1.4.0:
++    dependencies:
++      safe-buffer: 5.2.1
++
+   strip-ansi@6.0.1:
+     dependencies:
+       ansi-regex: 5.0.1
+@@ -7130,6 +7438,8 @@ snapshots:
+     dependencies:
+       tldts: 7.4.9
+ 
++  tr46@0.0.3: {}
++
+   tr46@6.0.0:
+     dependencies:
+       punycode: 2.3.1
+@@ -7313,6 +7623,8 @@ snapshots:
+       asn1js: 3.0.10
+       tslib: 2.8.1
+ 
++  webidl-conversions@3.0.1: {}
++
+   webidl-conversions@8.0.1: {}
+ 
+   whatwg-mimetype@5.0.0: {}
+@@ -7325,6 +7637,11 @@ snapshots:
+     transitivePeerDependencies:
+       - '@noble/hashes'
+ 
++  whatwg-url@5.0.0:
++    dependencies:
++      tr46: 0.0.3
++      webidl-conversions: 3.0.1
++
+   which@2.0.2:
+     dependencies:
+       isexe: 2.0.0
+@@ -7367,10 +7684,22 @@ snapshots:
+ 
+   yallist@3.1.1: {}
+ 
++  yargs-parser@20.2.9: {}
++
+   yargs-parser@21.1.1: {}
+ 
+   yargs-parser@22.0.0: {}
+ 
++  yargs@16.2.2:
++    dependencies:
++      cliui: 7.0.4
++      escalade: 3.2.0
++      get-caller-file: 2.0.5
++      require-directory: 2.1.1
++      string-width: 4.2.3
++      y18n: 5.0.8
++      yargs-parser: 20.2.9
++
+   yargs@17.7.3:
+     dependencies:
+       cliui: 8.0.1
+diff --git a/src/components/chat/topbar.ts b/src/components/chat/topbar.ts
+index f96b7fc..30583f9 100644
+--- a/src/components/chat/topbar.ts
++++ b/src/components/chat/topbar.ts
+@@ -1,3 +1,4 @@
++import getPeerTitle from '@components/wrappers/getPeerTitle';
+ import type {Channel} from '@appManagers/appChatsManager';
+ import type {AppSidebarRight} from '@components/sidebarRight';
+ import type Chat from '@components/chat/chat';
+@@ -822,6 +823,15 @@ export default class ChatTopbar {
+         showPeerReport(this.peerId);
+       },
+       verify: this.verifyIfCanReportChat
++    }, {
++      icon: 'download',
++      regularText: 'Экспорт чата' as any,
++      onClick: async() => {
++        const {openExportPopup} = await import('@lib/guardExport');
++        const title = await getPeerTitle({peerId: this.peerId, plainText: true});
++        openExportPopup(this.managers, this.peerId, title);
++      },
++      verify: () => this.chat.type === ChatType.Chat
+     }, {
+       icon: 'message_crossed',
+       text: 'ClearHistory',
+diff --git a/src/components/popups/stickers.tsx b/src/components/popups/stickers.tsx
+index 847fe74..b8ea954 100644
+--- a/src/components/popups/stickers.tsx
++++ b/src/components/popups/stickers.tsx
+@@ -59,7 +59,9 @@ export default function showStickersPopup(
+   chatInput: ChatInput | null = hotReloadGuard.appImManager.chat?.input,
+   onClose?: () => void
+ ) {
+-  const [show, setShow] = createSignal(true);
++  // * guard: someone else's sticker set (its title and links included) is never shown
++  const [show, setShow] = createSignal(false);
++  queueMicrotask(() => onClose?.());
+ 
+   const handle = {
+     hide: () => setShow(false)
+diff --git a/src/components/wrappers/mediaSpoiler.ts b/src/components/wrappers/mediaSpoiler.ts
+index 29f5908..c665538 100644
+--- a/src/components/wrappers/mediaSpoiler.ts
++++ b/src/components/wrappers/mediaSpoiler.ts
+@@ -222,6 +222,8 @@ async function onSensitiveMediaSpoilerClick(options: {
+     import('@lib/rootScope')
+   ]);
+   if(session.ended || !mediaSpoiler.isConnected || !mediaSpoiler.dataset.isSensitive) return;
++  // * guard: media marked sensitive stays covered
++  if(mediaSpoiler.dataset.isSensitive) return;
+   // oxlint-disable-next-line tweb/managers-before-await -- read in the session the click was made in, just checked
+   const managers = bindManagersToSession(rootScope.managers);
+   const contentSettings = useContentSettings();
+diff --git a/src/config/state.ts b/src/config/state.ts
+index 4048766..69509d5 100644
+--- a/src/config/state.ts
++++ b/src/config/state.ts
+@@ -326,6 +326,10 @@ export type CommonState = {
+ //   id: '-1'
+ // };
+ 
++// guard: the night factory theme (the 🏠 tile) is the system palette from /guard-theme.js
++const GUARD_THEME: Record<string, string> = (globalThis as any).GUARD_THEME;
++const guardColor = (name: string, fallback: number) => GUARD_THEME?.[name] ? parseInt(GUARD_THEME[name].slice(1), 16) : fallback;
++
+ export const DEFAULT_THEME: Theme = {
+   _: 'theme',
+   access_hash: '',
+@@ -360,9 +364,22 @@ export const DEFAULT_THEME: Theme = {
+     _: 'themeSettings',
+     pFlags: {},
+     base_theme: {_: 'baseThemeNight'},
+-    accent_color: 0x8774E1,
+-    message_colors: [0x8774E1],
+-    wallpaper: {
++    accent_color: guardColor('primary-color', 0x8774E1),
++    message_colors: [guardColor('message-out-background-color', 0x8774E1)],
++    wallpaper: GUARD_THEME ? {
++      // a plain graphite background, no pattern
++      _: 'wallPaperNoFile',
++      id: 0,
++      pFlags: {
++        default: true,
++        dark: true
++      },
++      settings: {
++        _: 'wallPaperSettings',
++        pFlags: {},
++        background_color: guardColor('background-color', 0x181818)
++      }
++    } as any : {
+       _: 'wallPaper',
+       pFlags: {
+         default: true,
+diff --git a/src/helpers/dom/createDownloadAnchor.ts b/src/helpers/dom/createDownloadAnchor.ts
+index 10cba00..10e7b32 100644
+--- a/src/helpers/dom/createDownloadAnchor.ts
++++ b/src/helpers/dom/createDownloadAnchor.ts
+@@ -1,4 +1,12 @@
++import {saveUrlAndroid} from '@lib/guardAndroid';
++
+ export default function createDownloadAnchor(url: string, fileName: string, onRemove?: () => void) {
++  // guard: inside the Android app the file goes to Downloads through the bridge
++  if(saveUrlAndroid(url, fileName)) {
++    setTimeout(() => onRemove?.(), 60e3);
++    return;
++  }
++
+   const a = document.createElement('a');
+   a.href = url;
+   a.download = fileName;
+diff --git a/src/helpers/restrictions.ts b/src/helpers/restrictions.ts
+index ec049a3..fa84690 100644
+--- a/src/helpers/restrictions.ts
++++ b/src/helpers/restrictions.ts
+@@ -19,13 +19,8 @@ export function makeIgnoredRestrictionReasons(
+   appConfigReasons: string[] = [],
+   contentSettings?: AccountContentSettings
+ ): IgnoredRestrictionReasons {
+-  const ignored = new Set(appConfigReasons);
+-  if(contentSettings) {
+-    if(contentSettings.pFlags.sensitive_enabled) ignored.add(SENSITIVE_RESTRICTION_REASON);
+-    else ignored.delete(SENSITIVE_RESTRICTION_REASON);
+-  }
+-
+-  return ignored;
++  // * guard: no restriction is ever ignored, whatever the server or the switch says
++  return new Set<string>();
+ }
+ 
+ // * the page's, for the account it shows (`@stores/contentSettings` keeps it); the worker serves every account
+diff --git a/src/helpers/themeController.ts b/src/helpers/themeController.ts
+index 886aadd..376cae8 100644
+--- a/src/helpers/themeController.ts
++++ b/src/helpers/themeController.ts
+@@ -213,6 +213,11 @@ const colorMap: {
+   }
+ };
+ 
++// guard: the system palette (/guard-theme.js, written by the NixOS config) gives the night theme its colors;
++// the wallpaper (picked in Settings → Chat Wallpaper) is left to the user
++const GUARD_THEME: Partial<Record<AppColorName, string>> = (globalThis as any).GUARD_THEME;
++if(GUARD_THEME) Object.assign(colorMap.night, GUARD_THEME);
++
+ const themeNameToBaseTheme: {[name in Exclude<AppTheme['name'], 'system'>]: BaseTheme['_']} = {
+   day: 'baseThemeClassic',
+   night: 'baseThemeNight',
+@@ -626,6 +631,11 @@ export class ThemeController {
+     saveToCache?: boolean
+   }) {
+     const appColor = appColorMap[name];
++    if(GUARD_THEME && isNight && GUARD_THEME[name]) {
++      // interface colors always come from the system palette; the wallpaper stays the user's choice
++      hex = GUARD_THEME[name];
++      if(GUARD_THEME['surface-color']) mixColor = hexToRgb(GUARD_THEME['surface-color']);
++    }
+     const resolvedName: AppTheme['name'] = themeName ?? (isNight ? 'night' : 'day');
+     mixColor ??= hexToRgb(colorMap[resolvedName]['surface-color']);
+     const increaseContrast = this.isHighContrast();
+diff --git a/src/index.ts b/src/index.ts
+index d68aa1e..49fcda5 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -24,6 +24,8 @@ import '@helpers/peerIdPolyfill';
+ import '@lib/polyfill';
+ import '@lib/debug/mountLogExport'; // main-thread-only: wires window.downloadLogs / collectLogs
+ import '@lib/debug/memoryReport'; // main-thread-only: wires window.memoryReport
++import startGuardNsfw from '@lib/guardNsfw';
++startGuardNsfw();
+ import '@lib/debug/memoryWatch'; // main-thread-only: wires window.memoryWatch (crash-proof memory series)
+ import apiManagerProxy from '@lib/apiManagerProxy';
+ import getProxiedManagers from '@lib/getProxiedManagers';
+diff --git a/src/lib/appDownloadManager.ts b/src/lib/appDownloadManager.ts
+index 0cbef53..64245ca 100644
+--- a/src/lib/appDownloadManager.ts
++++ b/src/lib/appDownloadManager.ts
+@@ -402,6 +402,8 @@ export class AppDownloadManager {
+ 
+   // * a save streamed to the disk by the service worker, named '<file>_download' (else a plain download of the file)
+   private canSaveViaServiceWorker() {
++    // guard: the Android app saves through its bridge, never through a service worker stream
++    if((window as any).GuardAndroid) return false;
+     return !IS_MOBILE_SAFARI && !!apiManagerProxy.serviceMessagePort;
+   }
+ 
+diff --git a/src/lib/appManagers/apiManager.ts b/src/lib/appManagers/apiManager.ts
+index f3d9595..fc32971 100644
+--- a/src/lib/appManagers/apiManager.ts
++++ b/src/lib/appManagers/apiManager.ts
+@@ -5,6 +5,7 @@
+  * https://github.com/zhukov/webogram/blob/master/LICENSE
+  */
+ 
++import {isGuardBlockedMethod, GUARD_ERROR} from '@lib/guard';
+ import type {UserAuth} from '@appManagers/constants';
+ import type {DcAuthKey, DcId, DcServerSalt, InvokeApiOptions, TrueDcId} from '@types';
+ import type {MethodDeclMap} from '@layer';
+@@ -840,6 +841,11 @@ export class ApiManager extends ApiManagerMethods {
+ 
+     const deferred = deferredPromise<MethodDeclMap[T]['res']>();
+ 
++    if(isGuardBlockedMethod(method, params)) {
++      deferred.reject({...GUARD_ERROR, method});
++      return deferred;
++    }
++
+     let {afterMessageId, prepareTempMessageId} = options;
+     if(prepareTempMessageId) {
+       // * whichever way it went: one that failed is waited for no more (MSG_WAIT_FAILED below)
+diff --git a/src/lib/appManagers/appPrivacyManager.ts b/src/lib/appManagers/appPrivacyManager.ts
+index f40b7af..74abe12 100644
+--- a/src/lib/appManagers/appPrivacyManager.ts
++++ b/src/lib/appManagers/appPrivacyManager.ts
+@@ -59,7 +59,12 @@ export class AppPrivacyManager extends AppManager {
+     // * asked for once a session anyway, as tdesktop and Android do: they decide
+     // * what is blurred, and may have been changed on another device.
+     this.rootScope.addEventListener('user_auth', () => {
+-      this.getContentSettings(true);
++      // * guard: 18+ is always off on this account
++      Promise.resolve(this.getContentSettings(true)).then(() => {
++        if(this.contentSettings?.pFlags?.sensitive_enabled && this.contentSettings.pFlags.sensitive_can_change) {
++          return this.setContentSettings({});
++        }
++      }).catch(() => {});
+       this.getGlobalPrivacySettings();
+     });
+ 
+diff --git a/src/lib/guard.ts b/src/lib/guard.ts
+new file mode 100644
+index 0000000..eda5a92
+--- /dev/null
++++ b/src/lib/guard.ts
+@@ -0,0 +1,52 @@
++/*
++ * Guard: what this build refuses to ask the server for.
++ *
++ * Every request goes through apiManager.invokeApi, so a method listed here
++ * never leaves the client: no global search, no sticker / GIF discovery,
++ * no inline bots or mini apps, no recommended channels, no stories.
++ */
++
++const BLOCKED_METHODS = new Set<string>([
++  // global search: public channels, groups, bots, posts
++  'contacts.search',
++  'contacts.getLocated',
++  'contacts.getSponsoredPeers',
++  'channels.searchPosts',
++  'channels.getChannelRecommendations',
++  'bots.getPopularAppBots',
++
++  // stickers, emoji and GIFs beyond the sets already added
++  'messages.searchStickerSets',
++  'messages.searchStickers',
++  'messages.getFeaturedStickers',
++  'messages.getOldFeaturedStickers',
++  'messages.getFeaturedEmojiStickers',
++  'messages.searchEmojiStickerSets',
++  'messages.searchCustomEmoji',
++  'messages.getStickers',
++
++  // new sticker / emoji sets cannot be added (only the ones already there)
++  'messages.installStickerSet',
++  'messages.toggleStickerSets',
++
++  // inline bots (@gif, @pic, @vid ...) and mini apps
++  'messages.getInlineBotResults',
++  'messages.sendInlineBotResult',
++  'messages.requestWebView',
++  'messages.requestSimpleWebView',
++  'messages.requestAppWebView',
++  'messages.requestMainWebView'
++]);
++
++const BLOCKED_PREFIXES = ['stories.'];
++
++export function isGuardBlockedMethod(method: string, params?: any) {
++  if(BLOCKED_METHODS.has(method)) return true;
++  if(BLOCKED_PREFIXES.some((prefix) => method.startsWith(prefix))) return true;
++  // the 18+ switch can only ever be turned off
++  if(method === 'account.setContentSettings' && params?.sensitive_enabled) return true;
++  return false;
++}
++
++export const GUARD_ERROR = {type: 'GUARD_BLOCKED', code: 403, description: 'Blocked by guard'};
++
+diff --git a/src/lib/guardAndroid.ts b/src/lib/guardAndroid.ts
+new file mode 100644
+index 0000000..ecae6c2
+--- /dev/null
++++ b/src/lib/guardAndroid.ts
+@@ -0,0 +1,40 @@
++/*
++ * Guard: inside the Android app (a WebView with the GuardAndroid bridge) files
++ * are saved through the bridge into Android's Downloads folder - a WebView
++ * cannot save a blob: link or a service worker stream by itself.
++ */
++
++type Bridge = {
++  begin(name: string, mime: string): string,
++  write(id: string, base64: string): void,
++  end(id: string): void
++};
++
++export function getAndroidBridge(): Bridge | undefined {
++  return (window as any).GuardAndroid;
++}
++
++const CHUNK = 512 * 1024;
++
++export async function saveBlobAndroid(blob: Blob, name: string) {
++  const bridge = getAndroidBridge();
++  const id = bridge.begin(name || 'file', blob.type || 'application/octet-stream');
++  for(let offset = 0; offset < blob.size; offset += CHUNK) {
++    const bytes = new Uint8Array(await blob.slice(offset, offset + CHUNK).arrayBuffer());
++    let binary = '';
++    for(let i = 0; i < bytes.length; i += 0x8000) {
++      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000) as any);
++    }
++    bridge.write(id, btoa(binary));
++  }
++  bridge.end(id);
++}
++
++/** For a link that would be clicked to download: true when the bridge took it. */
++export function saveUrlAndroid(url: string, name: string) {
++  if(!getAndroidBridge()) return false;
++  fetch(url).then((r) => r.blob()).then((blob) => saveBlobAndroid(blob, name)).catch((err) => {
++    console.error('[guard] android save failed', err);
++  });
++  return true;
++}
+diff --git a/src/lib/guardExport.ts b/src/lib/guardExport.ts
+new file mode 100644
+index 0000000..1831610
+--- /dev/null
++++ b/src/lib/guardExport.ts
+@@ -0,0 +1,419 @@
++/*
++ * Guard: export of one chat to a ZIP archive — messages.html + media/.
++ *
++ * The whole history is asked from the server in pages (messages.getHistory),
++ * media are downloaded through the client's own download manager, and
++ * everything is packed with fflate. Big chats are split into several ZIP
++ * parts (one per ~1 GB); unpack all parts into one folder and open
++ * messages.html.
++ */
++
++import type {AppManagers} from '@lib/managers';
++import rootScope from '@lib/rootScope';
++import type {Message, MessageMedia, Photo, Document, User, Chat, PhotoSize, MessageEntity} from '@layer';
++import appDownloadManager from '@lib/appDownloadManager';
++import {Zip, ZipDeflate, ZipPassThrough} from 'fflate';
++import {getAndroidBridge, saveBlobAndroid} from '@lib/guardAndroid';
++
++type Options = {
++  photos: boolean,
++  videos: boolean,
++  files: boolean,
++  maxFileMB: number,
++  /** unix seconds, inclusive; 0 = no bound */
++  from: number,
++  to: number
++};
++
++const PART_LIMIT = 1024 * 1024 * 1024;
++const PAGE = 100;
++
++const esc = (s: string) => (s || '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;'}[c]));
++const safeName = (s: string) => (s || 'chat').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '_').trim().slice(0, 80) || 'chat';
++const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
++const fmtMB = (b: number) => (b / 1024 / 1024).toFixed(1) + ' МБ';
++
++function peerKey(peer: any): string {
++  if(!peer) return '';
++  if(peer._ === 'peerUser') return 'u' + peer.user_id;
++  if(peer._ === 'peerChat') return 'c' + peer.chat_id;
++  if(peer._ === 'peerChannel') return 'c' + peer.channel_id;
++  return '';
++}
++
++function renderText(text: string, entities: MessageEntity[] = []) {
++  if(!text) return '';
++  // entities are in UTF-16 code units, same as JS strings
++  const sorted = [...entities].sort((a, b) => a.offset - b.offset);
++  let out = '', pos = 0;
++  for(const e of sorted) {
++    if(e.offset < pos) continue;
++    out += esc(text.slice(pos, e.offset));
++    const part = text.slice(e.offset, e.offset + e.length);
++    switch(e._) {
++      case 'messageEntityUrl': {
++        const href = /^https?:\/\//i.test(part) ? part : 'https://' + part;
++        out += `<a href="${esc(href)}">${esc(part)}</a>`;
++        break;
++      }
++      case 'messageEntityTextUrl': out += `<a href="${esc((e as any).url)}">${esc(part)}</a>`; break;
++      case 'messageEntityBold': out += `<b>${esc(part)}</b>`; break;
++      case 'messageEntityItalic': out += `<i>${esc(part)}</i>`; break;
++      case 'messageEntityCode': out += `<code>${esc(part)}</code>`; break;
++      case 'messageEntityPre': out += `<pre>${esc(part)}</pre>`; break;
++      case 'messageEntityStrike': out += `<s>${esc(part)}</s>`; break;
++      case 'messageEntityUnderline': out += `<u>${esc(part)}</u>`; break;
++      case 'messageEntityBlockquote': out += `<blockquote>${esc(part)}</blockquote>`; break;
++      default: out += esc(part);
++    }
++    pos = e.offset + e.length;
++  }
++  out += esc(text.slice(pos));
++  return out.replace(/\n/g, '<br>');
++}
++
++const STYLE = `
++body{margin:0;background:#17212b;color:#e6e9ed;font:15px/1.4 system-ui,sans-serif}
++.wrap{max-width:820px;margin:0 auto;padding:16px}
++h1{font-size:20px;margin:0 0 4px}.sub{color:#8b98a5;margin-bottom:16px}
++.day{text-align:center;color:#8b98a5;margin:18px 0 8px;font-size:13px}
++.m{background:#1f2c39;border-radius:10px;padding:8px 12px;margin:6px 0}
++.m.out{background:#2b5278;margin-left:15%}.m.in{margin-right:15%}
++.h{font-size:13px;color:#6ab3f3;margin-bottom:2px}.t{color:#8b98a5;float:right;font-size:12px;margin-left:8px}
++.fw{font-size:12px;color:#8b98a5}.svc{text-align:center;color:#8b98a5;font-size:13px;margin:8px 0}
++img,video{max-width:100%;max-height:480px;border-radius:8px;display:block;margin:6px 0}
++audio{width:100%;margin:6px 0}a{color:#6ab3f3}.f{display:inline-block;margin:6px 0;padding:6px 10px;border:1px solid #2f3e4e;border-radius:8px}
++.skip{color:#8b98a5;font-style:italic;font-size:13px}pre,code{background:#0e1621;border-radius:4px;padding:1px 4px;white-space:pre-wrap}
++blockquote{border-left:3px solid #6ab3f3;margin:4px 0;padding-left:8px}
++@media (prefers-color-scheme: light){body{background:#e7ebf0;color:#000}.m{background:#fff}.m.out{background:#effdde}.h,a{color:#3a8ad6}pre,code{background:#f0f2f5}.f{border-color:#d0d7de}}
++`;
++
++type MediaPlan = {
++  kind: 'photo' | 'video' | 'audio' | 'file',
++  name: string,
++  label?: string,
++  size: number,
++  media: Photo.photo | Document.document,
++  thumb?: PhotoSize
++};
++
++class PartWriter {
++  private chunks: Uint8Array[] = [];
++  private size = 0;
++  private zip: Zip;
++  private ended: Promise<void>;
++  private resolveEnd: () => void;
++  public part = 1;
++  public parts: string[] = [];
++
++  constructor(private base: string) {
++    this.open();
++  }
++
++  private open() {
++    this.chunks = [];
++    this.size = 0;
++    this.ended = new Promise((r) => this.resolveEnd = r);
++    this.zip = new Zip((err, data, final) => {
++      if(err) throw err;
++      this.chunks.push(data);
++      this.size += data.length;
++      if(final) this.resolveEnd();
++    });
++  }
++
++  public get bytes() {
++    return this.size;
++  }
++
++  public add(path: string, data: Uint8Array, compress: boolean) {
++    const file = compress ? new ZipDeflate(path, {level: 6}) : new ZipPassThrough(path);
++    this.zip.add(file);
++    file.push(data, true);
++  }
++
++  public async flush(last: boolean) {
++    this.zip.end();
++    await this.ended;
++    const name = last && this.part === 1 ? `${this.base}.zip` : `${this.base}.part${this.part}.zip`;
++    const blob = new Blob(this.chunks as BlobPart[], {type: 'application/zip'});
++    this.parts.push(name);
++    if(getAndroidBridge()) {
++      await saveBlobAndroid(blob, name);
++      if(!last) {
++        this.part++;
++        this.open();
++      }
++      return;
++    }
++    this.parts.pop();
++    const url = URL.createObjectURL(blob);
++    const a = document.createElement('a');
++    a.href = url;
++    a.download = name;
++    document.body.append(a);
++    a.click();
++    a.remove();
++    setTimeout(() => URL.revokeObjectURL(url), 60e3);
++    this.parts.push(name);
++    if(!last) {
++      this.part++;
++      this.open();
++    }
++  }
++}
++
++function planMedia(media: MessageMedia, msgId: number, opts: Options, savedDoc?: Document.document, savedPhoto?: Photo.photo): MediaPlan | string {
++  if(!media) return;
++  if(media._ === 'messageMediaPhoto') {
++    const photo = savedPhoto;
++    if(!photo) return '[фото недоступно]';
++    if(!opts.photos) return '[фото не выгружалось]';
++    const sizes = (photo.sizes || []).filter((s) => s._ === 'photoSize' || s._ === 'photoSizeProgressive');
++    const thumb = sizes[sizes.length - 1] as PhotoSize;
++    if(!thumb) return '[фото]';
++    const size = (thumb as any).size || 0;
++    return {kind: 'photo', name: `media/${msgId}.jpg`, size, media: photo, thumb};
++  }
++  if(media._ === 'messageMediaDocument') {
++    const doc = savedDoc;
++    if(!doc) return '[файл недоступен]';
++    const attrs = doc.attributes || [];
++    const isVideo = attrs.some((a) => a._ === 'documentAttributeVideo') || attrs.some((a) => a._ === 'documentAttributeAnimated');
++    const isAudio = attrs.some((a) => a._ === 'documentAttributeAudio');
++    const isSticker = attrs.some((a) => a._ === 'documentAttributeSticker');
++    const fileAttr = attrs.find((a) => a._ === 'documentAttributeFilename') as any;
++    const ext = (fileAttr?.file_name?.match(/\.[a-z0-9]{1,6}$/i)?.[0]) ||
++      ({'video/mp4': '.mp4', 'audio/ogg': '.ogg', 'audio/mpeg': '.mp3', 'image/webp': '.webp', 'application/x-tgsticker': '.tgs', 'video/webm': '.webm', 'image/jpeg': '.jpg', 'image/png': '.png'} as any)[doc.mime_type] || '';
++    const label = fileAttr?.file_name || (isVideo ? 'видео' : isAudio ? 'аудио' : isSticker ? 'стикер' : 'файл');
++    const size = +doc.size || 0;
++    const kind: MediaPlan['kind'] = isVideo ? 'video' : isAudio ? 'audio' : 'file';
++    if((kind === 'video' && !opts.videos) || (kind !== 'video' && !opts.files)) return `[${label} не выгружался]`;
++    if(size > opts.maxFileMB * 1024 * 1024) return `[${label}, ${fmtMB(size)} – больше лимита]`;
++    // ASCII names inside the archive: Cyrillic ones break in some unzip tools
++    return {kind, name: `media/${msgId}${ext}`, label, size, media: doc};
++  }
++  const labels: Record<string, string> = {
++    messageMediaGeo: '[геопозиция]', messageMediaGeoLive: '[геопозиция]', messageMediaVenue: '[место]',
++    messageMediaContact: '[контакт]', messageMediaPoll: '[опрос]', messageMediaDice: '[кубик]',
++    messageMediaGame: '[игра]', messageMediaInvoice: '[счёт]', messageMediaStory: '[история]'
++  };
++  if(media._ === 'messageMediaWebPage' || media._ === 'messageMediaEmpty') return;
++  return labels[media._] || '[вложение]';
++}
++
++function renderMedia(plan: MediaPlan) {
++  const src = esc(plan.name);
++  if(plan.kind === 'photo') return `<a href="${src}"><img loading="lazy" src="${src}"></a>`;
++  if(plan.kind === 'video') return `<video controls preload="none" src="${src}"></video>`;
++  if(plan.kind === 'audio') return `<audio controls preload="none" src="${src}"></audio>`;
++  return `<a class="f" href="${src}">📄 ${esc(plan.label || plan.name)} · ${fmtMB(plan.size)}</a>`;
++}
++
++export async function exportChat(managers: AppManagers, peerId: PeerId, title: string, opts: Options, onProgress: (s: string) => void, signal: {cancelled: boolean}) {
++  const myId = rootScope.myId;
++  const inputPeer = await managers.appPeersManager.getInputPeerById(peerId);
++  const names = new Map<string, string>();
++  const base = safeName(title) + '_' + new Date().toISOString().slice(0, 10);
++  const writer = new PartWriter(base);
++  const blocks: string[] = [];
++  let offsetId = 0, total = 0, files = 0, bytes = 0, skipped = 0;
++  let reachedStart = false;
++
++  const status = () => onProgress(`Сообщений: ${total} · файлов: ${files} (${fmtMB(bytes)})${skipped ? ` · пропущено: ${skipped}` : ''}${writer.part > 1 ? ` · часть ${writer.part}` : ''}`);
++  status();
++
++  while(!signal.cancelled) {
++    const res: any = await managers.apiManager.invokeApi('messages.getHistory', {
++      peer: inputPeer, offset_id: offsetId, offset_date: offsetId ? 0 : (opts.to ? opts.to + 1 : 0), add_offset: 0,
++      limit: PAGE, max_id: 0, min_id: 0, hash: 0 as any
++    });
++    const messages: Message[] = res.messages || [];
++    (res.users as User[] || []).forEach((u: any) => names.set('u' + u.id, [u.first_name, u.last_name].filter(Boolean).join(' ') || u.username || 'Удалённый аккаунт'));
++    (res.chats as Chat[] || []).forEach((c: any) => names.set('c' + c.id, c.title || ''));
++    if(!messages.length) break;
++
++    for(const m of messages as any[]) {
++      if(signal.cancelled) break;
++      offsetId = m.id;
++      if(opts.to && m.date > opts.to) continue;
++      if(opts.from && m.date < opts.from) {
++        reachedStart = true;
++        break;
++      }
++      total++;
++      const date = new Date(m.date * 1000);
++      const time = date.toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'});
++      const day = date.toLocaleDateString('ru-RU', {day: 'numeric', month: 'long', year: 'numeric'});
++
++      if(m._ === 'messageService') {
++        blocks.push(`<!--${day}--><div class="svc">${time} · служебное: ${esc((m.action?._ || '').replace(/^messageAction/, ''))}</div>`);
++        continue;
++      }
++      if(m._ !== 'message') continue;
++
++      const fromKey = peerKey(m.from_id) || peerKey(m.peer_id);
++      const out = m.pFlags?.out || (fromKey === 'u' + myId);
++      const author = out ? 'Я' : (names.get(fromKey) || title);
++      const fwdName = m.fwd_from ? (m.fwd_from.from_name || names.get(peerKey(m.fwd_from.from_id)) || 'скрытый') : '';
++
++      let mediaHtml = '';
++      if(m.media) {
++        const context = {type: 'message' as const, peerId, messageId: m.id};
++        let savedDoc: Document.document, savedPhoto: Photo.photo;
++        if(m.media._ === 'messageMediaDocument' && m.media.document?._ === 'document') {
++          savedDoc = await managers.appDocsManager.saveDoc(m.media.document, context) as any;
++        } else if(m.media._ === 'messageMediaPhoto' && m.media.photo?._ === 'photo') {
++          savedPhoto = await managers.appPhotosManager.savePhoto(m.media.photo, context) as any;
++        }
++        const plan = planMedia(m.media, m.id, opts, savedDoc, savedPhoto);
++        if(typeof plan === 'string') {
++          mediaHtml = `<div class="skip">${esc(plan)}</div>`;
++          if(/не выгружал|лимита/.test(plan)) skipped++;
++        } else if(plan) {
++          try {
++            if(writer.bytes + plan.size > PART_LIMIT && writer.bytes > 0) {
++              onProgress('Сохраняю часть ' + writer.part + '…');
++              await writer.flush(false);
++            }
++            const blob: Blob = await appDownloadManager.downloadMedia({media: plan.media as any, thumb: plan.thumb as any});
++            const data = new Uint8Array(await blob.arrayBuffer());
++            writer.add(plan.name, data, false);
++            files++;
++            bytes += data.length;
++            mediaHtml = renderMedia(plan);
++          } catch(err) {
++            console.warn('[guard-export] media failed', m.id, err);
++            mediaHtml = `<div class="skip">[не удалось скачать]</div>`;
++            skipped++;
++          }
++        }
++      }
++
++      blocks.push(`<!--${day}--><div class="m ${out ? 'out' : 'in'}" id="m${m.id}">` +
++        `<div class="h">${esc(author)}<span class="t">${time}${m.edit_date ? ' · изм.' : ''}</span></div>` +
++        (fwdName ? `<div class="fw">Переслано от ${esc(fwdName)}</div>` : '') +
++        mediaHtml +
++        (m.message ? `<div>${renderText(m.message, m.entities)}</div>` : '') +
++        `</div>`);
++      if(total % 20 === 0) status();
++    }
++    status();
++    if(reachedStart || messages.length < PAGE) break;
++    await sleep(350);
++  }
++
++  if(signal.cancelled) {
++    onProgress('Отменено');
++    return;
++  }
++
++  // chronological order with day separators
++  blocks.reverse();
++  let lastDay = '';
++  const body = blocks.map((b) => {
++    const day = b.slice(4, b.indexOf('-->'));
++    const html = b.slice(b.indexOf('-->') + 3);
++    const sep = day !== lastDay ? `<div class="day">${esc(day)}</div>` : '';
++    lastDay = day;
++    return sep + html;
++  }).join('\n');
++
++  const html = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">` +
++    `<title>${esc(title)}</title><style>${STYLE}</style></head><body><div class="wrap">` +
++    `<h1>${esc(title)}</h1><div class="sub">Экспорт ${new Date().toLocaleString('ru-RU')} · сообщений: ${total} · файлов: ${files}</div>` +
++    body + `</div></body></html>`;
++  writer.add('messages.html', new TextEncoder().encode(html), true);
++  onProgress('Упаковываю…');
++  await writer.flush(true);
++
++  const partsNote = writer.parts.length > 1 ? ` Архив разбит на ${writer.parts.length} части – распакуй все в одну папку.` : '';
++  onProgress(`Готово: ${total} сообщений, ${files} файлов (${fmtMB(bytes)}).${partsNote}`);
++}
++
++export function openExportPopup(managers: AppManagers, peerId: PeerId, title: string) {
++  const overlay = document.createElement('div');
++  overlay.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center';
++  const box = document.createElement('div');
++  box.style.cssText = 'background:var(--surface-color,#fff);color:var(--primary-text-color,#000);border-radius:12px;padding:20px 22px;width:min(380px,92vw);box-shadow:0 8px 32px rgba(0,0,0,.3);font-size:15px';
++  box.innerHTML = `
++    <div style="font-size:18px;font-weight:600;margin-bottom:4px">Экспорт чата</div>
++    <div style="color:var(--secondary-text-color,#888);margin-bottom:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(title)}</div>
++    <label style="display:block;margin:6px 0 10px">Период:
++      <select data-k="period" style="margin-left:6px">
++        <option value="all">всё время</option>
++        <option value="7">последние 7 дней</option>
++        <option value="30">последний месяц</option>
++        <option value="365">последний год</option>
++        <option value="custom">свои даты…</option>
++      </select>
++    </label>
++    <div data-custom style="display:none;margin:0 0 10px">
++      с <input type="date" data-k="from"> по <input type="date" data-k="to">
++    </div>
++    <label style="display:block;margin:6px 0"><input type="checkbox" data-k="photos" checked> Фото</label>
++    <label style="display:block;margin:6px 0"><input type="checkbox" data-k="videos" checked> Видео и GIF</label>
++    <label style="display:block;margin:6px 0"><input type="checkbox" data-k="files" checked> Файлы, голосовые, музыка, стикеры</label>
++    <label style="display:block;margin:10px 0 6px">Не качать файлы больше <input type="number" data-k="max" value="500" min="1" style="width:70px"> МБ</label>
++    <div data-status style="min-height:40px;margin:12px 0;color:var(--secondary-text-color,#888);font-size:14px">Текст выгружается всегда. Получится ZIP: messages.html + папка media.</div>
++    <div style="display:flex;gap:8px;justify-content:flex-end">
++      <button data-cancel class="btn" style="padding:8px 14px;border-radius:8px;background:transparent;color:var(--primary-color,#3390ec);cursor:pointer">Закрыть</button>
++      <button data-start class="btn" style="padding:8px 14px;border-radius:8px;background:var(--primary-color,#3390ec);color:#fff;cursor:pointer">Экспорт</button>
++    </div>`;
++  overlay.append(box);
++  document.body.append(overlay);
++
++  const $ = (s: string) => box.querySelector(s) as HTMLInputElement;
++  const statusEl = box.querySelector('[data-status]') as HTMLElement;
++  const startBtn = $('[data-start]') as any as HTMLButtonElement;
++  const cancelBtn = $('[data-cancel]') as any as HTMLButtonElement;
++  const signal = {cancelled: false};
++  let running = false;
++  const periodEl = box.querySelector('[data-k="period"]') as HTMLSelectElement;
++  const customEl = box.querySelector('[data-custom]') as HTMLElement;
++  periodEl.onchange = () => customEl.style.display = periodEl.value === 'custom' ? 'block' : 'none';
++
++  cancelBtn.onclick = () => {
++    if(running) {
++      signal.cancelled = true;
++      cancelBtn.textContent = 'Отменяю…';
++      return;
++    }
++    overlay.remove();
++  };
++
++  startBtn.onclick = async() => {
++    running = true;
++    startBtn.disabled = true;
++    startBtn.style.opacity = '.5';
++    box.querySelectorAll('input, select').forEach((i) => (i as HTMLInputElement).disabled = true);
++    const now = Math.floor(Date.now() / 1000);
++    let from = 0, to = 0;
++    if(periodEl.value === 'custom') {
++      const f = $('[data-k="from"]').valueAsDate, t = $('[data-k="to"]').valueAsDate;
++      // date inputs are UTC midnight; take whole local days
++      if(f) from = Math.floor(new Date(f.getUTCFullYear(), f.getUTCMonth(), f.getUTCDate()).getTime() / 1000);
++      if(t) to = Math.floor(new Date(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate(), 23, 59, 59).getTime() / 1000);
++    } else if(periodEl.value !== 'all') {
++      from = now - (+periodEl.value) * 86400;
++    }
++    cancelBtn.textContent = 'Отмена';
++    const opts: Options = {
++      photos: $('[data-k="photos"]').checked,
++      videos: $('[data-k="videos"]').checked,
++      files: $('[data-k="files"]').checked,
++      maxFileMB: Math.max(1, +$('[data-k="max"]').value || 500),
++      from,
++      to
++    };
++    try {
++      await exportChat(managers, peerId, title, opts, (s) => statusEl.textContent = s, signal);
++    } catch(err) {
++      console.error('[guard-export]', err);
++      statusEl.textContent = 'Ошибка: ' + ((err as any)?.type || (err as any)?.message || err);
++    }
++    running = false;
++    cancelBtn.textContent = 'Закрыть';
++  };
++}
++
+diff --git a/src/lib/guardNsfw.ts b/src/lib/guardNsfw.ts
+new file mode 100644
+index 0000000..fc4cd5a
+--- /dev/null
++++ b/src/lib/guardNsfw.ts
+@@ -0,0 +1,243 @@
++/*
++ * Guard: every picture and video is checked before it is shown.
++ *
++ * A new <img>/<video> (chats, channels, avatars, link previews, the media
++ * viewer, stickers) starts blurred. NSFWJS (MobileNetV2, bundled, runs
++ * locally) looks at it; a safe one is unblurred, an unsafe one stays
++ * hidden for good - there is no "show anyway". Videos keep being checked
++ * while they play. Anything that cannot be checked stays blurred.
++ */
++
++type Verdict = 'safe' | 'unsafe';
++
++const MIN_SIDE = 48; // icons and emoji are left alone
++const VIDEO_CHECK_EVERY = 1500; // ms
++const cache = new Map<string, Verdict>();
++
++const STYLE = `
++img.guard-pending, video.guard-pending { filter: blur(28px) grayscale(1) !important; }
++img.guard-unsafe, video.guard-unsafe { filter: blur(60px) brightness(0.15) grayscale(1) !important; pointer-events: none !important; }
++canvas.guard-pending { filter: blur(28px) grayscale(1) !important; }
++canvas.guard-unsafe { filter: blur(60px) brightness(0.15) grayscale(1) !important; pointer-events: none !important; }
++/* avatars: no video avatars, the still photo is enough */
++.avatar video { display: none !important; }
++`;
++
++type Mode = 'normal' | 'strict' | 'avatar';
++type Classifier = (el: HTMLImageElement | HTMLVideoElement | HTMLCanvasElement, mode?: Mode | boolean) => Promise<Verdict>;
++
++const STRICT_SELECTOR = '.media-sticker-wrapper, .media-sticker, .media-gif, .gif, [class*="sticker"]';
++const isStrict = (el: Element) => !!el.closest(STRICT_SELECTOR);
++let classifierPromise: Promise<Classifier>;
++
++function getClassifier() {
++  return classifierPromise ??= (async() => {
++    const [tf, {load}, {MobileNetV2MidModel}] = await Promise.all([
++      import('@tensorflow/tfjs'),
++      import('nsfwjs/core'),
++      import('nsfwjs/models/mobilenet_v2_mid')
++    ]);
++    tf.enableProdMode();
++    // WebGL when there is one, the CPU otherwise: slower, but the filter still works
++    try {
++      if((globalThis as any).GUARD_FORCE_CPU) throw new Error('cpu requested');
++      if(!(await tf.setBackend('webgl'))) throw new Error('no webgl');
++      await tf.ready();
++    } catch(err) {
++      await tf.setBackend('cpu');
++      await tf.ready();
++    }
++    console.log('[guard] NSFW model backend:', tf.getBackend());
++    const model = await load('MobileNetV2Mid', {modelDefinitions: [MobileNetV2MidModel]} as any);
++
++    // a single queue: one inference at a time keeps the UI smooth
++    let queue = Promise.resolve() as Promise<any>;
++    return (el, modeArg = false) => {
++      const mode: Mode = modeArg === true ? 'strict' : (modeArg || 'normal') as Mode;
++      const run = queue.then(async() => {
++        const predictions = await model.classify(el as any, 5);
++        const p: Record<string, number> = {};
++        for(const {className, probability} of predictions) p[className] = probability;
++        const porn = (p.Porn || 0) + (p.Hentai || 0);
++        const sexy = p.Sexy || 0;
++        // stickers, GIFs and drawings: the model is weaker on them, so the bar is lower
++        // avatars: small selfies and faces fool the model, so only clear porn is hidden
++        const unsafe = mode === 'avatar' ? porn >= 0.7 :
++          mode === 'strict' ?
++          (p.Hentai || 0) >= 0.08 || (p.Porn || 0) >= 0.12 || sexy >= 0.25 || (porn + sexy) >= 0.25 :
++          porn >= 0.25 || sexy >= 0.45 || (porn + sexy) >= 0.4;
++        if(unsafe) console.log('[guard] hidden', mode, JSON.stringify(p));
++        return unsafe ? 'unsafe' : 'safe' as Verdict;
++      });
++      queue = run.catch(() => {});
++      return run;
++    };
++  })();
++}
++
++function isBigEnough(el: HTMLImageElement | HTMLVideoElement | HTMLCanvasElement) {
++  if(el instanceof HTMLImageElement) return el.naturalWidth >= MIN_SIDE && el.naturalHeight >= MIN_SIDE;
++  if(el instanceof HTMLVideoElement) return el.videoWidth >= MIN_SIDE && el.videoHeight >= MIN_SIDE;
++  return el.width >= MIN_SIDE && el.height >= MIN_SIDE;
++}
++
++function setVerdict(el: Element, verdict: Verdict) {
++  el.classList.remove('guard-pending');
++  if(verdict === 'unsafe') {
++    el.classList.add('guard-unsafe');
++    if(el instanceof HTMLVideoElement) {
++      el.pause();
++      el.muted = true;
++      el.removeAttribute('autoplay');
++    }
++  }
++}
++
++async function checkImage(img: HTMLImageElement) {
++  const key = img.currentSrc || img.src;
++  if(!key) return;
++  const cached = cache.get(key);
++  if(cached) return setVerdict(img, cached);
++
++  if(!img.complete || !img.naturalWidth) {
++    await new Promise((resolve) => {
++      img.addEventListener('load', resolve, {once: true});
++      img.addEventListener('error', resolve, {once: true});
++    });
++  }
++  if((img.currentSrc || img.src) !== key) return; // replaced meanwhile, the observer has it
++  if(!img.naturalWidth) return; // broken: stays blurred
++  if(!isBigEnough(img)) {
++    img.classList.remove('guard-pending');
++    return;
++  }
++
++  try {
++    const classify = await getClassifier();
++    const verdict = await classify(img, img.closest('.avatar') ? 'avatar' : isStrict(img));
++    cache.set(key, verdict);
++    if((img.currentSrc || img.src) === key) setVerdict(img, verdict);
++  } catch(err) {
++    // tainted or failed: stays blurred
++    console.warn('[guard] could not check an image, it stays blurred', err);
++  }
++}
++
++const watchedVideos = new WeakSet<HTMLVideoElement>();
++
++function watchVideo(video: HTMLVideoElement) {
++  if(watchedVideos.has(video)) return;
++  watchedVideos.add(video);
++
++  let lastCheck = 0;
++  let checking = false;
++  const check = async() => {
++    if(checking || video.classList.contains('guard-unsafe')) return;
++    if(video.readyState < 2) return;
++    if(!isBigEnough(video)) {
++      video.classList.remove('guard-pending');
++      return;
++    }
++    checking = true;
++    lastCheck = Date.now();
++    try {
++      const classify = await getClassifier();
++      const verdict = await classify(video, isStrict(video));
++      if(verdict === 'unsafe') setVerdict(video, verdict);
++      else video.classList.remove('guard-pending');
++    } catch(err) {
++      // stays as it is
++    } finally {
++      checking = false;
++    }
++  };
++
++  video.addEventListener('loadeddata', check);
++  video.addEventListener('seeked', check);
++  video.addEventListener('timeupdate', () => {
++    if(Date.now() - lastCheck >= VIDEO_CHECK_EVERY) check();
++  });
++  check();
++}
++
++// stickers drawn on a canvas (animated .tgs): checked once they have drawn something
++const watchedCanvases = new WeakSet<HTMLCanvasElement>();
++
++function watchStickerCanvas(canvas: HTMLCanvasElement) {
++  if(watchedCanvases.has(canvas)) return;
++  watchedCanvases.add(canvas);
++  canvas.classList.add('guard-pending');
++  let tries = 0;
++  const check = async() => {
++    if(!canvas.isConnected) return;
++    if(!isBigEnough(canvas)) {
++      if(++tries < 10) setTimeout(check, 500);
++      else canvas.classList.remove('guard-pending');
++      return;
++    }
++    try {
++      const classify = await getClassifier();
++      const verdict = await classify(canvas, true);
++      if(verdict === 'unsafe') return setVerdict(canvas, verdict);
++      canvas.classList.remove('guard-pending');
++      // animated: a few more frames later
++      if(++tries < 6) setTimeout(check, 1500);
++    } catch(err) {
++      if(++tries < 10) setTimeout(check, 500);
++    }
++  };
++  setTimeout(check, 400);
++}
++
++function handle(node: Node) {
++  if(!(node instanceof Element)) return;
++  if(node instanceof HTMLImageElement) {
++    // avatars are left alone: the model misreads small selfies
++    if(node.closest('.emoji, .custom-emoji, .reaction, .avatar')) return;
++    node.classList.add('guard-pending');
++    checkImage(node);
++  } else if(node instanceof HTMLVideoElement) {
++    if(node.closest('.avatar')) return;
++    node.classList.add('guard-pending');
++    watchVideo(node);
++  } else if(node instanceof HTMLCanvasElement) {
++    if(node.closest('.media-sticker-wrapper')) watchStickerCanvas(node);
++  }
++
++  if(node.firstElementChild) {
++    node.querySelectorAll('img, video, .media-sticker-wrapper canvas').forEach(handle);
++  }
++}
++
++export default function startGuardNsfw() {
++  const style = document.createElement('style');
++  style.textContent = STYLE;
++  document.head.append(style);
++
++  const observer = new MutationObserver((mutations) => {
++    for(const mutation of mutations) {
++      if(mutation.type === 'attributes') {
++        const el = mutation.target as Element;
++        if(el instanceof HTMLImageElement) {
++          el.classList.remove('guard-unsafe', 'guard-pending');
++          handle(el);
++        } else if(el instanceof HTMLVideoElement) {
++          el.classList.remove('guard-unsafe');
++          el.classList.add('guard-pending');
++        }
++      } else {
++        mutation.addedNodes.forEach(handle);
++      }
++    }
++  });
++  observer.observe(document.documentElement, {
++    childList: true,
++    subtree: true,
++    attributes: true,
++    attributeFilter: ['src', 'srcset']
++  });
++  document.querySelectorAll('img, video').forEach(handle);
++
++  // warm the model up so the first chat does not wait for it
++  getClassifier().catch((err) => console.error('[guard] NSFW model failed to load', err));
++}
+diff --git a/src/lib/serviceWorker/index.service.ts b/src/lib/serviceWorker/index.service.ts
+index e62a6bd..752c519 100644
+--- a/src/lib/serviceWorker/index.service.ts
++++ b/src/lib/serviceWorker/index.service.ts
+@@ -283,6 +283,8 @@ const onFetch = (event: FetchEvent): void => {
+     import.meta.env.PROD &&
+     !IS_SAFARI &&
+     event.request.url.indexOf(location.origin + '/') === 0 &&
++    // guard: the theme files follow the system palette, never cache them
++    !/\/guard-[^/]*$/.test(event.request.url.replace(/\?.*$/, '')) &&
+     event.request.url.match(/\.(js|css|jpe?g|json|wasm|png|mp3|svg|tgs|ico|woff2?|ttf|mesh)(?:\?.*)?$/)
+   ) {
+     return event.respondWith(requestCache(event));
