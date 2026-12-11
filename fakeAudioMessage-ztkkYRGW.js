@@ -1,0 +1,3 @@
+//# allFunctionsCalledOnLoad
+import{n as e}from"./rootScope-Cup0BjnD.js";import{t}from"./cacheCallback-CUp7g5mJ.js";var n=0;function r(){return--n}var i=t(e=>r());function a(e,t){return i(`${e}_${t}`)}async function o({doc:t,peerId:n,mid:r,savedMusic:i}){return{_:`message`,id:r,mid:r,peer_id:await e.managers.appPeersManager.getOutputPeer(n),peerId:n,fromId:n,date:t.date,message:``,pFlags:{local:!0,...i?{fakeForSavedMusic:!0}:{}},media:{_:`messageMediaDocument`,document:t,pFlags:{}}}}export{o as n,a as r,r as t};
+//# sourceMappingURL=fakeAudioMessage-ztkkYRGW.js.map

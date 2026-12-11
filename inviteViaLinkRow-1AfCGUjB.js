@@ -1,0 +1,3 @@
+//# allFunctionsCalledOnLoad
+import{a as e}from"./langPack-Dq29bMBb.js";import{p as t}from"./solid-B0Du5GQu.js";import{i as n}from"./confirmationPopup-sajF6whI.js";import{r}from"./wrapSolidComponent-Cp4Wu5XM.js";function i(i){return r(()=>t(n,{get clickable(){return i.onClick},role:`button`,tabIndex:0,get children(){return[t(n.Icon,{icon:`link_filled`}),t(n.Title,{get children(){return e(`ConferenceCall.Invite.ViaLink`)}})]}}),i.middleware)}export{i as t};
+//# sourceMappingURL=inviteViaLinkRow-1AfCGUjB.js.map

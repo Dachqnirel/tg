@@ -1,0 +1,3 @@
+//# allFunctionsCalledOnLoad
+import{t as e}from"./lerp-DntFbA3F.js";import{t}from"./easings-BWhDqqVj.js";import{t as n}from"./requestRAF-tfYz3awG.js";function r(r,i,a,o,{easing:s=t,onEnd:c=()=>{},requestFrame:l=n}={}){let u,d=!1;function f(){if(d)return;let t=performance.now();u||(u=t);let n=t-u,p=a?Math.min(n/a,1):1,m=s(p);r instanceof Array&&i instanceof Array?o(r.map((t,n)=>e(t,i[n],m))):o(e(r,i,m)),p<1?l(f):c()}return l(f),()=>{d=!0}}export{r as t};
+//# sourceMappingURL=animateValue-jqYKGfHq.js.map

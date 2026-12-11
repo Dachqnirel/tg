@@ -1,0 +1,3 @@
+//# allFunctionsCalledOnLoad
+import{a as e,r as t}from"./appWindow-I4uHpFZI.js";function n(n,r){let i=new Set,a,o,s=()=>{let e=t().IntersectionObserver,i=a=new e((e,t)=>a===i&&n(e,t),r)};return{observe(t){typeof IntersectionObserver<`u`&&(a||(s(),o=e(()=>{a.disconnect(),s(),i.forEach(e=>a.observe(e))})),i.add(t),a.observe(t))},unobserve(e){i.delete(e),a?.unobserve(e)},disconnect(){i.clear(),a?.disconnect(),o?.(),a=o=void 0}}}export{n as t};
+//# sourceMappingURL=createAppWindowIntersectionObserver-BV2sn4F7.js.map

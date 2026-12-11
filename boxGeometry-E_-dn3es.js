@@ -1,0 +1,3 @@
+//# allFunctionsCalledOnLoad
+var e=e=>e.right-e.left,t=e=>e.bottom-e.top,n=e=>(e.left+e.right)/2,r=e=>(e.top+e.bottom)/2;function i(e){let t=1/0,n=1/0,r=-1/0,i=-1/0;for(let a of e)a.left<t&&(t=a.left),a.top<n&&(n=a.top),a.right>r&&(r=a.right),a.bottom>i&&(i=a.bottom);return{left:t,top:n,right:r,bottom:i}}function a(e,t){return`inset(${e.top}px ${e.right}px ${e.bottom}px ${e.left}px${t?` round `+t:``})`}function o(e,t,n){return a({top:e.top-t.top,right:t.right-e.right,bottom:t.bottom-e.bottom,left:e.left-t.left},n)}export{r as a,n as i,t as n,o,e as r,a as s,i as t};
+//# sourceMappingURL=boxGeometry-E_-dn3es.js.map

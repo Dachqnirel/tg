@@ -1,0 +1,3 @@
+//# allFunctionsCalledOnLoad
+import{i as e}from"./appWindow-I4uHpFZI.js";import{t}from"./cancelEvent-Bs2qkQ0q.js";function n(n){if(n.type===`click`){t(n);return}let r=e(),i=r.ownerDocument,a=()=>{r.removeEventListener(`click`,o,{capture:!0}),i.removeEventListener(`pointerdown`,a,{capture:!0}),i.removeEventListener(`keydown`,a,{capture:!0})},o=e=>{a(),t(e)};r.addEventListener(`click`,o,{capture:!0}),i.addEventListener(`pointerdown`,a,{capture:!0}),i.addEventListener(`keydown`,a,{capture:!0})}export{n as t};
+//# sourceMappingURL=cancelClickOrNextIfNotClick-FtnQ4IT0.js.map
